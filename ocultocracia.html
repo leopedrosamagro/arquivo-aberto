@@ -7,7 +7,6 @@
 <meta name="description" content="Segundo o palestrante do vídeo, não vivemos sob um patriarcado nem um matriarcado, mas sob uma “ocultocracia”: uma classe sacerdotal oculta de ocultistas…">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://arquivo-aberto-black.vercel.app/ocultocracia.html">
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" href="favicon.png">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Arquivo Aberto">
@@ -105,6 +104,8 @@
   .topbar{border-bottom:3px double var(--ink);padding:10px 20px;display:flex;justify-content:space-between;gap:12px;font-family:Arial,Helvetica,sans-serif;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);flex-wrap:wrap}
   header.masthead{text-align:center;padding:34px 16px 18px;border-bottom:1px solid var(--line)}
   header.masthead h1{font-size:clamp(42px,9vw,84px);letter-spacing:.01em;font-weight:900;text-transform:uppercase;line-height:1}
+  header.masthead .logo{height:92px;width:auto;margin-bottom:10px}
+  @media (max-width:760px){ header.masthead .logo{height:70px} }
   header.masthead h1 .red{color:var(--red)}
   header.masthead p.tag{margin-top:10px;font-style:italic;color:var(--muted);font-size:clamp(15px,2.6vw,19px)}
   nav.sections{display:flex;justify-content:center;gap:26px;padding:12px 16px;border-bottom:3px solid var(--ink);font-family:Arial,Helvetica,sans-serif;font-size:13px;letter-spacing:.14em;text-transform:uppercase;flex-wrap:wrap}
@@ -158,6 +159,7 @@
     <span>Fontes sempre linkadas</span>
   </div>
   <header class="masthead">
+    <img class="logo" src="logo-aa.png" alt="Logotipo do Arquivo Aberto — dois As entrelaçados">
     <h1><a href="index.html" style="text-decoration:none">Arquivo <span class="red">Aberto</span></a></h1>
     <p class="tag">Informação que estava espalhada pelas redes, reunida, organizada e arquivada.</p>
   </header>

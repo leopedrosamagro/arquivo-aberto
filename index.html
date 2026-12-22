@@ -6,7 +6,6 @@
 <title>Arquivo Aberto — Informação reunida e arquivada</title>
 <meta name="description" content="O Arquivo Aberto reúne, organiza e arquiva vídeos, falas e documentos que circulam nas redes, com o vídeo para assistir na hora e a fonte original linkada.">
 <link rel="canonical" href="https://arquivo-aberto-black.vercel.app/">
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" href="favicon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Arquivo Aberto">
@@ -62,6 +61,8 @@
   .topbar{border-bottom:3px double var(--ink);padding:10px 20px;display:flex;justify-content:space-between;gap:12px;font-family:Arial,Helvetica,sans-serif;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);flex-wrap:wrap}
   header.masthead{text-align:center;padding:34px 16px 18px;border-bottom:1px solid var(--line)}
   header.masthead h1{font-size:clamp(42px,9vw,84px);letter-spacing:.01em;font-weight:900;text-transform:uppercase;line-height:1}
+  header.masthead .logo{height:92px;width:auto;margin-bottom:10px}
+  @media (max-width:760px){ header.masthead .logo{height:70px} }
   header.masthead h1 .red{color:var(--red)}
   header.masthead p.tag{margin-top:10px;font-style:italic;color:var(--muted);font-size:clamp(15px,2.6vw,19px)}
   nav.sections{display:flex;justify-content:center;gap:26px;padding:12px 16px;border-bottom:3px solid var(--ink);font-family:Arial,Helvetica,sans-serif;font-size:13px;letter-spacing:.14em;text-transform:uppercase;flex-wrap:wrap}
@@ -104,6 +105,7 @@
   </div>
 
   <header class="masthead">
+    <img class="logo" src="logo-aa.png" alt="Logotipo do Arquivo Aberto — dois As entrelaçados">
     <h1>Arquivo <span class="red">Aberto</span></h1>
     <p class="tag">Informação que estava espalhada pelas redes, reunida, organizada e arquivada — assista ao vídeo em cada matéria, com a fonte original linkada.</p>
   </header>
