@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Arquivo Aberto — Informação reunida e arquivada</title>
-<meta name="description" content="O Arquivo Aberto reúne, organiza e arquiva vídeos, falas e documentos que circulam nas redes, sempre com a fonte original linkada.">
+<meta name="description" content="O Arquivo Aberto reúne, organiza e arquiva vídeos, falas e documentos que circulam nas redes, com o vídeo para assistir na hora e a fonte original linkada.">
 <!-- Google Analytics (GA4) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-8WYNN530S3"></script>
 <script>
@@ -30,25 +30,23 @@
   nav.sections a{text-decoration:none}
   nav.sections a:hover{color:var(--red)}
   main{max-width:1180px;margin:0 auto;padding:28px 18px 60px}
-  .lead{border-bottom:1px solid var(--line);padding-bottom:28px;margin-bottom:28px}
-  .lead img{width:100%;max-height:520px;object-fit:cover;display:block;border:1px solid var(--line)}
-  .kicker{font-family:Arial,Helvetica,sans-serif;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--red);margin:16px 0 8px}
-  .lead h2{font-size:clamp(28px,4.6vw,44px);line-height:1.15;font-weight:900}
-  .lead p{margin-top:12px;font-size:18px;color:#2c2a25;max-width:820px}
-  .meta{margin-top:12px;font-family:Arial,Helvetica,sans-serif;font-size:12.5px;color:var(--muted);letter-spacing:.04em}
+  .kicker{font-family:Arial,Helvetica,sans-serif;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--red);margin:0 0 8px}
+  article.materia{background:var(--card);border:1px solid var(--line);padding:22px;margin-bottom:26px;display:grid;grid-template-columns:300px 1fr;gap:24px}
+  article.materia.destaque{grid-template-columns:340px 1fr;border:2px solid var(--ink)}
+  .player video{width:100%;aspect-ratio:9/16;max-height:520px;background:#000;display:block;object-fit:cover}
+  .player img{width:100%;aspect-ratio:9/16;max-height:520px;object-fit:cover;display:block}
+  article.materia h2{font-size:clamp(24px,3.4vw,34px);line-height:1.18;font-weight:900;margin-bottom:10px}
+  article.materia p{font-size:16.5px;color:#2c2a25}
+  .meta{margin-top:10px;font-family:Arial,Helvetica,sans-serif;font-size:12.5px;color:var(--muted);letter-spacing:.04em}
   .links{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap}
   .btn{display:inline-block;font-family:Arial,Helvetica,sans-serif;font-size:13px;font-weight:700;letter-spacing:.06em;text-decoration:none;padding:10px 16px;border:2px solid var(--ink);background:var(--ink);color:var(--paper)}
   .btn.ghost{background:transparent;color:var(--ink)}
   .btn:hover{background:var(--red);border-color:var(--red);color:#fff}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:26px}
-  article.card{background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column}
-  article.card img{width:100%;height:210px;object-fit:cover;display:block;border-bottom:1px solid var(--line)}
-  article.card .body{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
-  article.card h3{font-size:21px;line-height:1.25;font-weight:900;margin-bottom:8px}
-  article.card p{font-size:15.5px;color:#2c2a25;flex:1}
-  article.card .links{margin-top:14px}
-  article.card .btn{padding:8px 12px;font-size:12px}
-  .about{margin-top:48px;border-top:3px solid var(--ink);padding-top:22px;max-width:820px}
+  @media (max-width:760px){
+    article.materia, article.materia.destaque{grid-template-columns:1fr}
+    .player video, .player img{max-height:480px}
+  }
+  .about{margin-top:20px;border-top:3px solid var(--ink);padding-top:22px;max-width:820px}
   .about h4{font-family:Arial,Helvetica,sans-serif;font-size:13px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:10px}
   .about p{color:#2c2a25;font-size:16px}
   footer{border-top:3px double var(--ink);padding:22px 18px 34px;text-align:center;font-family:Arial,Helvetica,sans-serif;font-size:12.5px;color:var(--muted);letter-spacing:.05em}
@@ -64,7 +62,7 @@
 
   <header class="masthead">
     <h1>Arquivo <span class="red">Aberto</span></h1>
-    <p class="tag">Informação que estava espalhada pelas redes, reunida, organizada e arquivada — com a fonte original em cada matéria.</p>
+    <p class="tag">Informação que estava espalhada pelas redes, reunida, organizada e arquivada — assista ao vídeo em cada matéria, com a fonte original linkada.</p>
   </header>
 
   <nav class="sections">
@@ -75,129 +73,169 @@
     <a href="#sobre">Sobre</a>
   </nav>
 
-  <main>
-    <!-- DESTAQUE -->
-    <section class="lead" id="ultimas">
-      <img src="bezmenov.jpg" alt="Escritório de inteligência da era soviética">
-      <div class="kicker">Poder &amp; Bastidores · 22 de dezembro de 2026</div>
-      <h2>Destruir um país sem disparar um tiro: o relato de um ex-agente da KGB</h2>
-      <p>Na narração de Gilberto Nascimento, o ex-agente Yuri Bezmenov descrevia a “subversão ideológica” como a principal arma soviética: um processo em quatro fases — desmoralização, desestabilização, crise e normalização — capaz de mudar a concepção de realidade de uma população inteira sem nenhuma invasão. A saída apontada: educação, fé e família com raízes.</p>
-      <div class="meta">Narração em português gerada por IA a partir da transcrição do vídeo · Publicado no Instagram hoje, às 10h</div>
-      <div class="links">
-        <a class="btn ghost" href="https://x.com/TavaresNoelma/status/2135044243013955597" target="_blank" rel="noopener">Fonte original (X)</a>
+  <main id="ultimas">
+    <article class="materia destaque">
+      <div class="player">
+        <video controls preload="metadata" poster="bezmenov.jpg" playsinline>
+          <source src="bezmenov.mp4" type="video/mp4">
+        </video>
       </div>
-    </section>
-
-    <!-- GRADE DE MATÉRIAS -->
-    <section class="grid">
-      <article class="card">
-        <img src="china.jpg" alt="Mapa do Brasil formado por artérias de luz">
-        <div class="body">
-          <div class="kicker">Geopolítica · 21 dez 2026</div>
-          <h3>“As artérias do Brasil estão mudando de dono”</h3>
-          <p>Felipe Dante comenta a venda da divisão de cimentos da CSN a um grupo chinês e afirma que empresas ligadas à China já atuam no país em energia, mineração, petróleo e agro — citando estudos do CSIS e de Harvard sobre “pontos de estrangulamento”.</p>
-          <div class="links">
-            <a class="btn" href="https://www.instagram.com/reel/DhOBb5cpWDK/" target="_blank" rel="noopener">Assistir no Instagram</a>
-            <a class="btn ghost" href="https://x.com/MovPaulistania/status/2135042618535059499" target="_blank" rel="noopener">Fonte original</a>
-          </div>
+      <div>
+        <div class="kicker">Poder &amp; Bastidores · 22 de dezembro de 2026</div>
+        <h2>Destruir um país sem disparar um tiro: o relato de um ex-agente da KGB</h2>
+        <p>Na narração de Gilberto Nascimento, o ex-agente Yuri Bezmenov descrevia a “subversão ideológica” como a principal arma soviética: menos de 15% do orçamento ia para espionagem tradicional; o resto servia para mudar a concepção de realidade de uma população inteira, num processo em quatro fases — desmoralização (15 a 20 anos, atacando identidade, família e fé), desestabilização, crise e normalização. A saída apontada no vídeo: educação, fé e família com raízes — um povo que conhece a própria história não se deixa levar.</p>
+        <div class="meta">Narração em português gerada por IA a partir da transcrição do vídeo original, sem as chamadas do autor · Publicado no Instagram em 22/12/2026</div>
+        <div class="links">
+          <a class="btn ghost" href="https://x.com/TavaresNoelma/status/2135044243013955597" target="_blank" rel="noopener">Fonte original (X)</a>
         </div>
-      </article>
+      </div>
+    </article>
 
-      <article class="card">
-        <img src="ocultocracia.jpg" alt="Figuras encapuzadas com fios de marionete sobre uma multidão">
-        <div class="body">
-          <div class="kicker">Poder &amp; Bastidores · 21 dez 2026</div>
-          <h3>Nem patriarcado, nem matriarcado: “vivemos numa ocultocracia”</h3>
-          <p>Segundo o palestrante do vídeo, uma classe sacerdotal oculta governaria a sociedade em segredo, usando o conhecimento da psique humana para controlar a maioria — e teria espalhado a própria mentalidade pela população. “Vocês têm donos”, conclui.</p>
-          <div class="links">
-            <a class="btn" href="https://www.instagram.com/reel/DhNguBOpV8M/" target="_blank" rel="noopener">Assistir no Instagram</a>
-            <a class="btn ghost" href="https://www.facebook.com/reel/1462701028813545/" target="_blank" rel="noopener">Fonte original</a>
-          </div>
+    <article class="materia">
+      <div class="player">
+        <video controls preload="metadata" poster="china.jpg" playsinline>
+          <source src="paulistania.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div>
+        <div class="kicker">Geopolítica · 21 dez 2026</div>
+        <h2>“As artérias do Brasil estão mudando de dono”</h2>
+        <p>Felipe Dante comenta a venda da divisão de cimentos da CSN a um grupo chinês por mais de R$ 12 bilhões — 21% do cimento do país — e afirma que empresas ligadas à China já atuam no Brasil em transmissão de energia, mineração de ouro, açúcar e etanol, petróleo e agro. Citando um estudo do CSIS, de Washington, e um estudo de Harvard, ele diz que a estratégia é dominar “pontos de estrangulamento” (portos, redes de energia) por meio de bancos e estatais, sem exércitos: quem controla a infraestrutura segura “a chave que liga e desliga a sua economia”.</p>
+        <div class="meta">Vídeo com narração original e legendas em português</div>
+        <div class="links">
+          <a class="btn" href="https://www.instagram.com/reel/DhOBb5cpWDK/" target="_blank" rel="noopener">Ver no Instagram</a>
+          <a class="btn ghost" href="https://x.com/MovPaulistania/status/2135042618535059499" target="_blank" rel="noopener">Fonte original</a>
         </div>
-      </article>
+      </div>
+    </article>
 
-      <article class="card">
-        <img src="corrupcao.jpg" alt="Instituições sob nuvens de tempestade">
-        <div class="body">
-          <div class="kicker">Poder &amp; Bastidores · 21 dez 2026</div>
-          <h3>Corrupção por design</h3>
-          <p>No vídeo de Aaron Prince, governo, bancos, polícia, educação e instituições religiosas fariam parte de um mesmo desenho de corrupção — cuja origem ele atribui aos cavaleiros templários, aos cartéis bancários medievais e até ao chapéu de formatura, ligado a Saturno.</p>
-          <div class="links">
-            <a class="btn" href="https://www.instagram.com/reel/DhNd-Bap8yS/" target="_blank" rel="noopener">Assistir no Instagram</a>
-            <a class="btn ghost" href="https://www.facebook.com/reel/1326371092978580/" target="_blank" rel="noopener">Fonte original</a>
-          </div>
+    <article class="materia">
+      <div class="player">
+        <video controls preload="metadata" poster="ocultocracia.jpg" playsinline>
+          <source src="ocultocracia.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div>
+        <div class="kicker">Poder &amp; Bastidores · 21 dez 2026</div>
+        <h2>Nem patriarcado, nem matriarcado: “vivemos numa ocultocracia”</h2>
+        <p>Segundo o palestrante do vídeo, não vivemos sob um patriarcado nem um matriarcado, mas sob uma “ocultocracia”: uma classe sacerdotal oculta de ocultistas governaria a sociedade em segredo, usando o conhecimento da psique humana para o controle mental da maioria, vendo a si mesma como os futuros deuses da Terra — e teria espalhado a própria mentalidade psicopática pela população. “Vocês não têm escolha. Vocês têm donos”, conclui.</p>
+        <div class="meta">Vídeo com voz original e legendas em português</div>
+        <div class="links">
+          <a class="btn" href="https://www.instagram.com/reel/DhNguBOpV8M/" target="_blank" rel="noopener">Ver no Instagram</a>
+          <a class="btn ghost" href="https://www.facebook.com/reel/1462701028813545/" target="_blank" rel="noopener">Fonte original</a>
         </div>
-      </article>
+      </div>
+    </article>
 
-      <article class="card">
-        <img src="bukele.jpg" alt="Orador em púlpito com bandeira">
-        <div class="body">
-          <div class="kicker">Economia · 21 dez 2026</div>
-          <h3>Bukele: imposto é a ilusão de que o governo se financia</h3>
-          <p>Em discurso, o presidente de El Salvador afirma que os governos se financiam com títulos comprados com dinheiro impresso — “papel lastreado em papel” — e prevê o estouro dessa bolha, com queda do dólar e do Ocidente junto.</p>
-          <div class="links">
-            <a class="btn" href="https://www.instagram.com/reel/DhNRgL5JdDu/" target="_blank" rel="noopener">Assistir no Instagram</a>
-            <a class="btn ghost" href="https://www.facebook.com/reel/1701944327948165/" target="_blank" rel="noopener">Fonte original</a>
-          </div>
+    <article class="materia">
+      <div class="player">
+        <video controls preload="metadata" poster="corrupcao.jpg" playsinline>
+          <source src="corrupcao.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div>
+        <div class="kicker">Poder &amp; Bastidores · 21 dez 2026</div>
+        <h2>Corrupção por design</h2>
+        <p>No vídeo de Aaron Prince, todas as instituições — governo, bancos, polícia, educação, religião — seriam corruptas por desenho, com dinheiro por baixo da mesa como modo de vida. Ele atribui a origem desse sistema aos cavaleiros templários, que teriam montado os cartéis bancários e as instituições de ensino medievais, e liga até o chapéu de formatura (o “mortarboard”) a Saturno.</p>
+        <div class="meta">Vídeo com voz original e legendas em português</div>
+        <div class="links">
+          <a class="btn" href="https://www.instagram.com/reel/DhNd-Bap8yS/" target="_blank" rel="noopener">Ver no Instagram</a>
+          <a class="btn ghost" href="https://www.facebook.com/reel/1326371092978580/" target="_blank" rel="noopener">Fonte original</a>
         </div>
-      </article>
+      </div>
+    </article>
 
-      <article class="card">
-        <img src="russell.jpg" alt="Lápide em forma de pirâmide">
-        <div class="body">
-          <div class="kicker">História Oculta · 21 dez 2026</div>
-          <h3>O fundador das Testemunhas de Jeová enterrado sob uma pirâmide?</h3>
-          <p>Gabe Butler mostra o túmulo de Charles Taze Russell, fundador da Sociedade Torre de Vigia, sob uma pirâmide em um cemitério maçônico — e levanta alegações sobre financiamento vindo de Londres e de serviços de inteligência.</p>
-          <div class="links">
-            <a class="btn" href="https://www.instagram.com/reel/DhMzH0Yz9pI/" target="_blank" rel="noopener">Assistir no Instagram</a>
-            <a class="btn ghost" href="https://www.facebook.com/reel/3769692019875453/" target="_blank" rel="noopener">Fonte original</a>
-          </div>
+    <article class="materia">
+      <div class="player">
+        <video controls preload="metadata" poster="bukele.jpg" playsinline>
+          <source src="bukele.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div>
+        <div class="kicker">Economia · 21 dez 2026</div>
+        <h2>Bukele: imposto é a ilusão de que o governo se financia</h2>
+        <p>Em discurso, o presidente de El Salvador, Nayib Bukele, afirma que os impostos são em grande parte uma farsa: os governos se financiariam de verdade com títulos comprados pelo banco central com dinheiro impresso do nada — “papel lastreado em papel”. Para ele, quando essa bolha estourar, o dólar e o Ocidente caem junto.</p>
+        <div class="meta">Vídeo com voz original e legendas em português</div>
+        <div class="links">
+          <a class="btn" href="https://www.instagram.com/reel/DhNRgL5JdDu/" target="_blank" rel="noopener">Ver no Instagram</a>
+          <a class="btn ghost" href="https://www.facebook.com/reel/1701944327948165/" target="_blank" rel="noopener">Fonte original</a>
         </div>
-      </article>
+      </div>
+    </article>
 
-      <article class="card">
+    <article class="materia">
+      <div class="player">
+        <video controls preload="metadata" poster="russell.jpg" playsinline>
+          <source src="russell.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div>
+        <div class="kicker">História Oculta · 21 dez 2026</div>
+        <h2>O fundador das Testemunhas de Jeová enterrado sob uma pirâmide?</h2>
+        <p>Gabe Butler mostra o túmulo de Charles Taze Russell, fundador da Sociedade Torre de Vigia, sob uma pirâmide em um cemitério maçônico — e levanta alegações sobre o Rito de York, Londres e os serviços de inteligência MI5 e MI6 por trás da organização.</p>
+        <div class="meta">Animação criada a partir da transcrição do vídeo original</div>
+        <div class="links">
+          <a class="btn" href="https://www.instagram.com/reel/DhMzH0Yz9pI/" target="_blank" rel="noopener">Ver no Instagram</a>
+          <a class="btn ghost" href="https://www.facebook.com/reel/3769692019875453/" target="_blank" rel="noopener">Fonte original</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="materia">
+      <div class="player">
         <img src="epstein.jpg" alt="Dossiê com documentos tarjados e quadro de evidências">
-        <div class="body">
-          <div class="kicker">Documentos · 21 dez 2026</div>
-          <h3>EFTA00269340: as perguntas sem resposta nos arquivos de Epstein</h3>
-          <p>Um post de Greg Legg aponta um documento ligado aos arquivos de Epstein e pergunta: quem o enviou? Ele foi investigado? Onde está o original na divulgação oficial do Departamento de Justiça? O pedido: liberem os registros e sigam as evidências.</p>
-          <div class="links">
-            <a class="btn" href="https://www.instagram.com/p/DhMMMEED7BX/" target="_blank" rel="noopener">Ver no Instagram</a>
-            <a class="btn ghost" href="https://www.justice.gov/epstein" target="_blank" rel="noopener">Biblioteca oficial do DOJ</a>
-          </div>
+      </div>
+      <div>
+        <div class="kicker">Documentos · 21 dez 2026</div>
+        <h2>EFTA00269340: as perguntas sem resposta nos arquivos de Epstein</h2>
+        <p>Um post de Greg Legg aponta um documento ligado aos arquivos de Epstein, identificado como EFTA00269340, que, segundo ele, traz alegações envolvendo polícia, conexões com o governo, atividade criminosa organizada, assédio, roubo de identidade e má conduta institucional. As perguntas que ele levanta: quem enviou esse documento? Ele foi investigado? Existem registros que corroborem? E onde está o original na divulgação oficial do Departamento de Justiça? O pedido dele é direto: liberem os registros, sigam as evidências, responsabilizem as pessoas.</p>
+        <div class="meta">Matéria documental — sem vídeo; consulte a biblioteca oficial</div>
+        <div class="links">
+          <a class="btn" href="https://www.instagram.com/p/DhMMMEED7BX/" target="_blank" rel="noopener">Ver no Instagram</a>
+          <a class="btn ghost" href="https://www.justice.gov/epstein" target="_blank" rel="noopener">Biblioteca oficial do DOJ</a>
         </div>
-      </article>
+      </div>
+    </article>
 
-      <article class="card">
-        <img src="sociedades.jpg" alt="Palco com cruz luminosa e cortina vermelha">
-        <div class="body">
-          <div class="kicker">Poder &amp; Bastidores · 20 dez 2026</div>
-          <h3>No palco, pregam Jesus. Atrás da cortina, outra história</h3>
-          <p>O autor do vídeo afirma que elites e sociedades secretas usariam a religião como escudo enquanto praticam o oposto nos bastidores — o que ele chama de ocultismo invertido — e alerta a juventude cristã contra influenciadores fabricados.</p>
-          <div class="links">
-            <a class="btn" href="https://www.instagram.com/p/DhL8JqnjFWX/" target="_blank" rel="noopener">Ver no Instagram</a>
-            <a class="btn ghost" href="https://www.facebook.com/reel/1151650530813087/" target="_blank" rel="noopener">Fonte original</a>
-          </div>
+    <article class="materia">
+      <div class="player">
+        <video controls preload="metadata" poster="sociedades.jpg" playsinline>
+          <source src="sociedades.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div>
+        <div class="kicker">Poder &amp; Bastidores · 20 dez 2026</div>
+        <h2>No palco, pregam Jesus. Atrás da cortina, outra história</h2>
+        <p>O autor do vídeo, Anonymously Enlightening, afirma que elites e sociedades secretas usam a religião como escudo enquanto praticam o oposto nos bastidores — o que ele chama de ocultismo invertido: tradições antigas viradas de cabeça para baixo, simbolismo invertido nos palcos e sinais para o próprio círculo. Ele cita a Turning Point USA como exemplo e alerta a juventude cristã contra políticos bilionários, influenciadores fabricados e famosos que, quando pegos, “pegam a cruz de novo”.</p>
+        <div class="meta">Vídeo original completo</div>
+        <div class="links">
+          <a class="btn" href="https://www.instagram.com/p/DhL8JqnjFWX/" target="_blank" rel="noopener">Ver no Instagram</a>
+          <a class="btn ghost" href="https://www.facebook.com/reel/1151650530813087/" target="_blank" rel="noopener">Fonte original</a>
         </div>
-      </article>
+      </div>
+    </article>
 
-      <article class="card">
-        <img src="steele.jpg" alt="Olho de vigilância sobre o Capitólio">
-        <div class="body">
-          <div class="kicker">Poder &amp; Bastidores · 20 dez 2026</div>
-          <h3>O Estado profundo segundo Robert David Steele</h3>
-          <p>Na fala de Robert David Steele, ex-oficial de inteligência, políticos seriam peças de um tabuleiro controlado por estruturas invisíveis de poder — o chamado “deep state” — sob vigilância permanente.</p>
-          <div class="links">
-            <a class="btn" href="https://www.instagram.com/p/DhL66pSjJaP/" target="_blank" rel="noopener">Ver no Instagram</a>
-            <a class="btn ghost" href="https://www.facebook.com/reel/1642511287560442/" target="_blank" rel="noopener">Fonte original</a>
-          </div>
+    <article class="materia">
+      <div class="player">
+        <video controls preload="metadata" poster="steele.jpg" playsinline>
+          <source src="steele.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div>
+        <div class="kicker">Poder &amp; Bastidores · 20 dez 2026</div>
+        <h2>O Estado profundo segundo Robert David Steele</h2>
+        <p>Na fala de Robert David Steele, ex-oficial de inteligência, políticos seriam peças de um tabuleiro controlado por estruturas invisíveis de poder — o chamado “deep state”, o Estado profundo — que opera acima dos governos visíveis e sob vigilância permanente da população.</p>
+        <div class="meta">Vídeo original completo</div>
+        <div class="links">
+          <a class="btn" href="https://www.instagram.com/p/DhL66pSjJaP/" target="_blank" rel="noopener">Ver no Instagram</a>
+          <a class="btn ghost" href="https://www.facebook.com/reel/1642511287560442/" target="_blank" rel="noopener">Fonte original</a>
         </div>
-      </article>
-    </section>
+      </div>
+    </article>
 
     <section class="about" id="sobre">
       <h4>Sobre o Arquivo Aberto</h4>
-      <p>O Arquivo Aberto reúne e arquiva conteúdos que circulam nas redes sociais — vídeos, falas e documentos — organizados por tema, com resumo fiel e <strong>a fonte original sempre linkada</strong>. As afirmações de cada matéria pertencem aos seus autores; o papel do Arquivo é preservar, organizar e facilitar a verificação. Novos arquivos entram conforme são publicados no <a href="https://www.instagram.com/_.__leopedrosamagro__._" target="_blank" rel="noopener">Instagram</a>.</p>
+      <p>O Arquivo Aberto reúne e arquiva conteúdos que circulam nas redes sociais — vídeos, falas e documentos — organizados por tema, com o vídeo para assistir na hora, resumo fiel e <strong>a fonte original sempre linkada</strong>. As afirmações de cada matéria pertencem aos seus autores; o papel do Arquivo é preservar, organizar e facilitar a verificação. Os posts deste tema que estavam no Instagram foram arquivados e moram aqui agora.</p>
     </section>
   </main>
 
