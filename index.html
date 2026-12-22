@@ -5,6 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Arquivo Aberto — Informação reunida e arquivada</title>
 <meta name="description" content="O Arquivo Aberto reúne, organiza e arquiva vídeos, falas e documentos que circulam nas redes, com o vídeo para assistir na hora e a fonte original linkada.">
+<link rel="canonical" href="https://arquivo-aberto-black.vercel.app/">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" href="favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Arquivo Aberto">
+<meta property="og:title" content="Arquivo Aberto — Informação reunida e arquivada">
+<meta property="og:description" content="Vídeos, falas e documentos que circulam nas redes, com o vídeo para assistir na hora e a fonte original linkada.">
+<meta property="og:url" content="https://arquivo-aberto-black.vercel.app/">
+<meta property="og:image" content="https://arquivo-aberto-black.vercel.app/og-arquivo-aberto.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Arquivo Aberto — Informação reunida e arquivada">
+<meta name="twitter:description" content="Vídeos, falas e documentos que circulam nas redes, com o vídeo para assistir na hora e a fonte original linkada.">
+<meta name="twitter:image" content="https://arquivo-aberto-black.vercel.app/og-arquivo-aberto.jpg">
 <!-- Google Analytics (GA4) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-8WYNN530S3"></script>
 <script>
@@ -243,5 +258,20 @@
     ARQUIVO ABERTO · Informação reunida e arquivada · Conteúdo atribuído aos autores originais ·
     <a href="https://www.instagram.com/_.__leopedrosamagro__._" target="_blank" rel="noopener">Instagram</a>
   </footer>
+<script>
+// Arquivo Aberto — eventos GA4: play de vídeo e cliques de saída por matéria
+(function(){
+  function materia(el){ var a=el.closest('article.materia'); var h=a?a.querySelector('h2'):null; return h?h.textContent.trim():'(sem título)'; }
+  document.querySelectorAll('article.materia video').forEach(function(v){
+    var tocou=false;
+    v.addEventListener('play',function(){ if(tocou) return; tocou=true;
+      if(window.gtag) gtag('event','video_play',{materia:materia(v)}); });
+  });
+  document.querySelectorAll('article.materia a[href^="http"]').forEach(function(a){
+    a.addEventListener('click',function(){
+      if(window.gtag) gtag('event','clique_saida',{materia:materia(a), destino:a.href, rotulo:a.textContent.trim()}); });
+  });
+})();
+</script>
 </body>
 </html>
