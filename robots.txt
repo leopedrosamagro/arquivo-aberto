@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://arquivo-aberto-black.vercel.app/sitemap.xml
