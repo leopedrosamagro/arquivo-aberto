@@ -85,7 +85,6 @@ collections:
         name: poster
         widget: image
         required: true
-        allow_multiple: false
         hint: "Matérias antigas usam o nome do arquivo na raiz (ex.: coleman.jpg). Capas novas sobem para a pasta capas/."
       - label: "Texto alternativo da capa (só para matéria sem vídeo)"
         name: img_alt
