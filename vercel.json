@@ -1,1 +1,1 @@
-{"buildCommand":"node gerar.mjs"}
+{"buildCommand":"node gerar.mjs","outputDirectory":"."}
