@@ -1,0 +1,112 @@
+# Painel de publicação do Arquivo Aberto (Sveltia CMS)
+# Login: botão "Sign In with Token" + token fine-grained do GitHub
+# (repositório arquivo-aberto, permissão Contents: Read and write).
+backend:
+  name: github
+  repo: leopedrosamagro/arquivo-aberto
+  branch: main
+  auth_methods: [token]
+
+site_url: https://arquivo-aberto-black.vercel.app
+display_url: https://arquivo-aberto-black.vercel.app
+logo_url: https://arquivo-aberto-black.vercel.app/logo-aa.png
+
+# Capas novas sobem para a pasta capas/ do repositório.
+media_folder: capas
+public_folder: capas
+
+publish_mode: simple
+
+collections:
+  - name: materias
+    label: Matérias
+    label_singular: Matéria
+    folder: materias
+    extension: json
+    format: json
+    create: true
+    delete: true
+    slug: "{{fields.slug}}"
+    summary: "{{data}} · {{titulo}}"
+    sortable_fields: [data, ordem]
+    view_filters:
+      - { label: "Destaque", field: destaque, pattern: true }
+    fields:
+      - label: "Slug (endereço da página, sem espaços nem acentos)"
+        name: slug
+        widget: string
+        required: true
+        pattern: ["^[a-z0-9]+(-[a-z0-9]+)*$", "Use só letras minúsculas, números e hífens. Ex.: comite-dos-300-john-coleman"]
+        hint: "Vira o endereço: arquivo-aberto-black.vercel.app/SLUG.html — não mude depois de publicado."
+      - label: "Título da matéria"
+        name: titulo
+        widget: string
+        required: true
+      - label: "Editoria"
+        name: editoria
+        widget: select
+        required: true
+        options: ["Poder & Bastidores", "Política & Justiça", "Geopolítica", "Economia", "História Oculta", "Documentos"]
+      - label: "Linha do kicker (editoria · data por extenso, como aparece no site)"
+        name: kicker
+        widget: string
+        required: true
+        hint: "Ex.: Poder & Bastidores · 23 de dezembro de 2026"
+      - label: "Data de publicação"
+        name: data
+        widget: datetime
+        required: true
+        format: "YYYY-MM-DD"
+        time_format: false
+      - label: "Hora de publicação (HH:MM, a real)"
+        name: hora
+        widget: string
+        required: true
+        default: "12:00"
+        pattern: ["^([01][0-9]|2[0-3]):[0-5][0-9]$", "Use o formato HH:MM, ex.: 14:07"]
+      - label: "Resumo da matéria (o texto completo que aparece no site)"
+        name: resumo
+        widget: text
+        required: true
+      - label: "Linha de meta (fonte, origem, observação editorial)"
+        name: meta
+        widget: string
+        required: true
+      - label: "URL do vídeo (Supabase; deixe vazio se a matéria não tem vídeo)"
+        name: video
+        widget: string
+        required: false
+        hint: "Endereço público do MP4 no bucket videos do Supabase."
+      - label: "Duração do vídeo (ISO, ex.: PT5M03S)"
+        name: duracao
+        widget: string
+        required: false
+      - label: "Capa da matéria (imagem)"
+        name: poster
+        widget: image
+        required: true
+        allow_multiple: false
+        hint: "Matérias antigas usam o nome do arquivo na raiz (ex.: coleman.jpg). Capas novas sobem para a pasta capas/."
+      - label: "Texto alternativo da capa (só para matéria sem vídeo)"
+        name: img_alt
+        widget: string
+        required: false
+      - label: "Links extras (HTML dos botões de fonte, um por linha)"
+        name: links_extra
+        widget: text
+        required: false
+        hint: "Ex.: <a class=\"btn ghost\" href=\"https://...\" target=\"_blank\" rel=\"noopener\">Fonte original (X)</a> — normalmente preenchido pelo Puro Osso."
+      - label: "É a matéria destaque da home?"
+        name: destaque
+        widget: boolean
+        required: false
+        default: false
+        hint: "Só uma matéria deve ser destaque por vez."
+      - label: "Ordem (desempate de exibição; matérias novas podem deixar 99)"
+        name: ordem
+        widget: number
+        value_type: int
+        required: true
+        default: 99
+        min: 0
+        max: 999
