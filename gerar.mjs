@@ -58,7 +58,7 @@ function shareX(m) {
     `${BASE}/${m.slug}.html?utm_source=x&utm_medium=share&utm_campaign=materia`;
   const intent =
     `https://twitter.com/intent/tweet?text=${encodeURIComponent(title)}` +
-    `&url=${encodeURIComponent(url)}`;
+    `&url=${encodeURIComponent(url)}&via=ArquivoAbertoNW`;
   return `\n          <a class="btn ghost" href="${escapeAttr(intent)}" target="_blank" rel="noopener">Compartilhar no X</a>`;
 }
 
